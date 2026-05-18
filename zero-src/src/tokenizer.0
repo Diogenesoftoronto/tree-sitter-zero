@@ -1,0 +1,43 @@
+// Zero-based tokenizer for the Zero programming language.
+// Incrementally ported from the tree-sitter grammar.
+// This produces tokens compatible with the tree-sitter external scanner interface.
+
+shape Token {
+    kind: TokenKind,
+    text_start: usize,
+    text_len: usize,
+    line: usize,
+    col: usize,
+}
+
+enum TokenKind : u8 {
+    eof,
+    identifier,
+    keyword,
+    string,
+    number,
+    char,
+    symbol,
+    line_comment,
+    block_comment,
+}
+
+shape KeywordSet {
+    // Keywords
+    pub_fun_shape_enum_choice_const_type_interface: Bool,
+    import_use_extern_export_static_meta_impl_test: Bool,
+    let_mut_if_else_while_for_match: Bool,
+    return_check_raises_raise_rescue_defer: Bool,
+    break_continue_as_true_false_null: Bool,
+    ref_mutref_owned_Maybe_in_c: Bool,
+    // Primitive types
+    Bool_Void_Type_char_usize_isize: Bool,
+    World_Alloc_Fs_Net_Env_Args_Clock_Rand: Bool,
+    Proc_Sync_Vercel_Request_Response: Bool,
+}
+
+pub fun is_keyword(word: Token, keywords: ref<KeywordSet>) -> Bool {
+    // Match keyword text against known Zero keywords.
+    // This will be expanded as we port more of the grammar.
+    return false
+}

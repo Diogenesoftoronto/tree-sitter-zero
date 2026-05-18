@@ -1,0 +1,7 @@
+// Zero programming language
+pub fun main(world: World) -> Void raises {
+    let value = 42
+    if value == 42 {
+        check world.out.write("hello from zero\n")
+    }
+}

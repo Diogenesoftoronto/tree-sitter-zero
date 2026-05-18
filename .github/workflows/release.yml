@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install
+      - run: npx tree-sitter generate
+
+      - name: Build native library
+        run: |
+          cc -fPIC -I src -I src/tree_sitter -c src/parser.c -o parser.o
+          cc -shared parser.o -o tree-sitter-zero.so
+          mv tree-sitter-zero.so tree-sitter-zero-linux-x64.so
+
+      - name: Build WASM
+        run: npx tree-sitter build-wasm || true
+        continue-on-error: true
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            tree-sitter-zero-linux-x64.so
+            tree-sitter-zero.wasm
+          generate_release_notes: true

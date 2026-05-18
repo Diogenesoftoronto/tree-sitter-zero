@@ -1,0 +1,15 @@
+{
+  "grammars": [
+    {
+      "name": "zero",
+      "scope": "source.zero",
+      "path": ".",
+      "file-types": ["0"]
+    }
+  ],
+  "metadata": {
+    "version": "0.1.1",
+    "license": "Apache-2.0",
+    "description": "Tree-sitter grammar for the Zero programming language"
+  }
+}

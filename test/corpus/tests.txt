@@ -1,0 +1,399 @@
+================================================================================
+Hello world
+================================================================================
+
+pub fun main(world: World) -> Void raises {
+    check world.out.write("hello from zero\n")
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (function_declaration
+      name: (identifier)
+      (param_list
+        (param
+          name: (identifier)
+          type: (type
+            (primitive_type))))
+      return_type: (type
+        (primitive_type))
+      (raises_clause)
+      (block
+        (statement
+          (expression_statement
+            (expression
+              (check_expression
+                expression: (expression
+                  (postfix_expression
+                    object: (expression
+                      (postfix_expression
+                        object: (expression
+                          (postfix_expression
+                            object: (expression
+                              (primary_expression
+                                (identifier)))
+                            field: (identifier)))
+                        field: (identifier)))
+                    (argument_list
+                      (expression
+                        (primary_expression
+                          (string
+                            (string_fragment)
+                            (escape_sequence)))))))))))))))
+
+================================================================================
+Function with return
+================================================================================
+
+fun answer() -> i32 {
+    return 40 + 2
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (function_declaration
+      name: (identifier)
+      (param_list)
+      return_type: (type
+        (primitive_type))
+      (block
+        (statement
+          (return_statement
+            (expression
+              (binary_expression
+                left: (expression
+                  (primary_expression
+                    (number_literal)))
+                right: (expression
+                  (primary_expression
+                    (number_literal)))))))))))
+
+================================================================================
+Shape declaration
+================================================================================
+
+shape Point {
+    x: i32,
+    y: i32,
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (shape_declaration
+      name: (identifier)
+      (field
+        name: (identifier)
+        type: (type
+          (primitive_type)))
+      (field
+        name: (identifier)
+        type: (type
+          (primitive_type))))))
+
+================================================================================
+Enum declaration
+================================================================================
+
+enum Mode : u8 {
+    fast,
+    tiny,
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (enum_declaration
+      name: (identifier)
+      (type
+        (primitive_type))
+      (enum_body
+        (identifier)
+        (identifier)))))
+
+================================================================================
+Const declaration
+================================================================================
+
+const answer: i32 = 42
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (const_declaration
+      name: (identifier)
+      type: (type
+        (primitive_type))
+      value: (expression
+        (primary_expression
+          (number_literal))))))
+
+================================================================================
+Import
+================================================================================
+
+use std.codec
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (import_declaration
+      (identifier)
+      (identifier))))
+
+================================================================================
+Generic function
+================================================================================
+
+fun identity<T>(value: T) -> T {
+    return value
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (function_declaration
+      name: (identifier)
+      (static_params
+        (static_param
+          name: (identifier)))
+      (param_list
+        (param
+          name: (identifier)
+          type: (type
+            (identifier))))
+      return_type: (type
+        (identifier))
+      (block
+        (statement
+          (return_statement
+            (expression
+              (primary_expression
+                (identifier)))))))))
+
+================================================================================
+Raises and rescue
+================================================================================
+
+fun parse(ok: Bool) -> u8 raises { Invalid } {
+    if ok {
+        return 7_u8
+    }
+    raise Invalid
+}
+
+export c fun main() -> u8 {
+    return parse(false) rescue err { 9_u8 }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (function_declaration
+      name: (identifier)
+      (param_list
+        (param
+          name: (identifier)
+          type: (type
+            (primitive_type))))
+      return_type: (type
+        (primitive_type))
+      (raises_clause
+        (identifier))
+      (block
+        (statement
+          (if_statement
+            condition: (expression
+              (primary_expression
+                (identifier)))
+            consequence: (block
+              (statement
+                (return_statement
+                  (expression
+                    (primary_expression
+                      (number_literal))))))))
+        (statement
+          (raise_statement
+            (expression
+              (primary_expression
+                (identifier))))))))
+  (declaration
+    (function_declaration
+      name: (identifier)
+      (param_list)
+      return_type: (type
+        (primitive_type))
+      (block
+        (statement
+          (return_statement
+            (expression
+              (rescue_expression
+                expression: (expression
+                  (postfix_expression
+                    object: (expression
+                      (primary_expression
+                        (identifier)))
+                    (argument_list
+                      (expression
+                        (primary_expression
+                          (bool_literal))))))
+                name: (identifier)
+                body: (block
+                  (statement
+                    (expression_statement
+                      (expression
+                        (primary_expression
+                          (number_literal))))))))))))))
+
+================================================================================
+Shape with method
+================================================================================
+
+shape Counter {
+    value: i32,
+
+    fun add(self: ref<Self>, amount: i32) -> i32 {
+        return self.value + amount
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (shape_declaration
+      name: (identifier)
+      (field
+        name: (identifier)
+        type: (type
+          (primitive_type)))
+      (function_declaration
+        name: (identifier)
+        (param_list
+          (param
+            name: (identifier)
+            type: (type
+              (ref_type
+                (type
+                  (identifier)))))
+          (param
+            name: (identifier)
+            type: (type
+              (primitive_type))))
+        return_type: (type
+          (primitive_type))
+        (block
+          (statement
+            (return_statement
+              (expression
+                (binary_expression
+                  left: (expression
+                    (postfix_expression
+                      object: (expression
+                        (primary_expression
+                          (identifier)))
+                      field: (identifier)))
+                  right: (expression
+                    (primary_expression
+                      (identifier))))))))))))
+
+================================================================================
+Array literal
+================================================================================
+
+fun f() -> Void {
+    let values = [1_u8, 2_u8, 3_u8]
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (function_declaration
+      name: (identifier)
+      (param_list)
+      return_type: (type
+        (primitive_type))
+      (block
+        (statement
+          (let_statement
+            name: (identifier)
+            value: (expression
+              (primary_expression
+                (array_literal
+                  (expression
+                    (primary_expression
+                      (number_literal)))
+                  (expression
+                    (primary_expression
+                      (number_literal)))
+                  (expression
+                    (primary_expression
+                      (number_literal))))))))))))
+
+================================================================================
+Match with dot pattern
+================================================================================
+
+fun f(mode: u8) -> u8 {
+    match mode {
+        .lex {
+            return 1_u8
+        }
+        .parse {
+            return 2_u8
+        }
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (function_declaration
+      name: (identifier)
+      (param_list
+        (param
+          name: (identifier)
+          type: (type
+            (primitive_type))))
+      return_type: (type
+        (primitive_type))
+      (block
+        (statement
+          (match_statement
+            value: (expression
+              (primary_expression
+                (identifier)))
+            (match_body
+              (match_arm
+                pattern: (match_pattern
+                  (enum_case_pattern
+                    (identifier)))
+                body: (block
+                  (statement
+                    (return_statement
+                      (expression
+                        (primary_expression
+                          (number_literal)))))))
+              (match_arm
+                pattern: (match_pattern
+                  (enum_case_pattern
+                    (identifier)))
+                body: (block
+                  (statement
+                    (return_statement
+                      (expression
+                        (primary_expression
+                          (number_literal))))))))))))))
+

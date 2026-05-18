@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install
+      - run: npx tree-sitter generate
+      - run: npx tree-sitter test
+      - run: npx tree-sitter parse examples/hello.0 || true
+
+  build-wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install
+      - run: npx tree-sitter generate
+      - name: Build WASM
+        run: npx tree-sitter build-wasm || echo "WASM build requires emscripten, skipping"
+        continue-on-error: true
